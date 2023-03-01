@@ -12,9 +12,14 @@
 1. 通过 UI 界面打开 SSH 先
 1. `sudo -i` 获取管理员权限
 1. `vim /etc/ssh/sshd_config` 修改 ssh 配置文件
-1. 讲 PermitRootLogin 前面的注释去掉并将值改为 yes, 同理修改 PasswordAuthentication 值为 yes, 保存退出
+1. 将 PermitRootLogin 前面的注释去掉并将值改为 yes, 同理修改 PasswordAuthentication 值为 yes, 保存退出
 1. `service sshd restart` 重启 ssh 服务
 1. `passwd` 重制密码，到此设置 ssh 开启完成
+
+step 4 pic:
+![20230301201848](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301201848.png)
+step 5 pic:
+![20230301202119](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301202119.png)
 
 ## 购买域名
 
@@ -39,9 +44,9 @@
 
 ## 节点搭建
 
-`apt update` 更新软件源
+先 `apt update` 更新软件源
 
-启用 bbr 拥塞控制算法，参考[这篇文章](https://github.com/iMeiji/shadowsocks_install/wiki/%E5%BC%80%E5%90%AF-TCP-BBR-%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95)
+启用 bbr 拥塞控制算法，参考[这篇文章](https://github.com/iMeiji/shadowsocks_install/wiki/%E5%BC%80%E5%90%AF-TCP-BBR-%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95)，GCP 上我创建的镜象符合要求，不需要额外操作。
 
 开机后 `uname -r` 看看是不是内核 >= 4.9。
 
@@ -58,9 +63,7 @@ echo "net.core.default_qdisc=fq" | sudo tee --append /etc/sysctl.conf
 echo "net.ipv4.tcp_congestion_control=bbr" | sudo tee --append /etc/sysctl.conf
 ```
 
-保存生效 `sudo sysctl -p`
-
-执行
+配置使能 `sudo sysctl -p`，再执行检测配置是否成功
 
 ```
 sysctl net.ipv4.tcp_available_congestion_control
@@ -81,7 +84,7 @@ sysctl net.ipv4.tcp_congestion_control
 
 切换CA机构 `acme.sh --set-default-ca --server letsencrypt`
 
-申请证书 `acme.sh --issue -d <申请的域名 e.g. xxx.com> -k ec-256 --webroot /var/www/html`
+申请证书 `acme.sh --issue -d 申请的域名(e.g. xxx.com) -k ec-256 --webroot /var/www/html`
 
 安装证书
 
