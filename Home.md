@@ -46,6 +46,8 @@ step 5 pic:
 
 先 `apt update` 更新软件源
 
+### 拥塞控制
+
 启用 bbr 拥塞控制算法，参考[这篇文章](https://github.com/iMeiji/shadowsocks_install/wiki/%E5%BC%80%E5%90%AF-TCP-BBR-%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95)，GCP 上我创建的镜象符合要求，不需要额外操作。
 
 开机后 `uname -r` 看看是不是内核 >= 4.9。
@@ -73,6 +75,8 @@ sysctl net.ipv4.tcp_congestion_control
 如果结果都有 bbr，则证明你的内核已开启 BBR。
 
 执行 `lsmod | grep bbr`，看到有 tcp_bbr 模块即说明 BBR 已启动。
+
+### x-ui 安装 + nginx 安装
 
 安装 x-ui `bash <(curl -Ls https://raw.githubusercontent.com/vaxilu/x-ui/master/install.sh)`。按照提示，填写用户名密码，端口等信息。
 
