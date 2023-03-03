@@ -12,14 +12,9 @@
 1. 通过 UI 界面打开 SSH 先
 1. `sudo -i` 获取管理员权限
 1. `vim /etc/ssh/sshd_config` 修改 ssh 配置文件
-1. 将 PermitRootLogin 前面的注释去掉并将值改为 yes, 同理修改 PasswordAuthentication 值为 yes, 保存退出
+1. 将 PermitRootLogin 前面的注释去掉并将值改为 yes, 同理修改 PasswordAuthentication 值为 yes, 保存退出。这里的退出按 esc 没用，得按 ctl + c
 1. `service sshd restart` 重启 ssh 服务
 1. `passwd` 重制密码，到此设置 ssh 开启完成
-
-step 4 pic:
-![20230301201848](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301201848.png)
-step 5 pic:
-![20230301202119](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301202119.png)
 
 ## 购买域名
 
@@ -28,10 +23,15 @@ step 5 pic:
 1. 注册一个账号
 1. 搜索你想要的域名，挑一个最便宜的即可
 1. 加入购物车之后购买，买的时候可以输入博主的优惠码，有效期一年
-1. 点击页面顶部 Manage My Domains 进入管理界面，点击地球标识，进入 Manager DNS 界面
+1. 点击购物车 -> 点击页面顶部 Manage My Domains 进入管理界面，点击地球标识，进入 Manager DNS 界面
 1. 删除多余 DNS 配置，只保留一条即可，点击修改，在 hostname 中填入 `*` 表示泛解析，在 ipv4 address 中填入之前创建的 VPS ip, submit 保存
 1. 点击 A，新增一条记录，hostname 不填，在 ipv4 address 中填入之前创建的 VPS ip, submit 保存
 1. 域名操作完成，域名解析生效需要 15-30 mins
+
+step 4 pic:
+![20230301201848](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301201848.png)
+step 5 pic:
+![20230301202119](https://obsidian-pic-bucket-01.oss-cn-shanghai.aliyuncs.com/obsidian_pic/20230301202119.png)
 
 ## FinalShell 设置
 
