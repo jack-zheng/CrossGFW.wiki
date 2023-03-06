@@ -90,10 +90,10 @@ sysctl net.ipv4.tcp_congestion_control
 
 申请证书 `acme.sh --issue -d 申请的域名(e.g. xxx.com) -k ec-256 --webroot /var/www/html`
 
-安装证书
+安装证书，这里 `-d` 后面域名和上面的要一致
 
 ```
-acme.sh --install-cert -d funnymudpee.lol --ecc \
+acme.sh --install-cert -d 申请的域名(e.g. xxx.com) --ecc \
 --key-file       /etc/x-ui/server.key  \
 --fullchain-file /etc/x-ui/server.crt \
 --reloadcmd     "systemctl force-reload nginx"
@@ -115,6 +115,7 @@ acme.sh --install-cert -d funnymudpee.lol --ecc \
 * 监听ip:  127.0.0.1
 * 监听端口：不变
 * url 根路径：/id-xui/, e.g. /af674cf5-800a-4a4a-e9b0-xxxxxxxx-xui/
+* 点击'保存配置'，再点击'重启面板'
 
 FinalShell 中进入 '/etc/nginx' 目录，修改 nginx 配置
 
@@ -142,7 +143,7 @@ http {
     server {
         listen 443 ssl;
         
-        server_name my_domainname.lol;  #你的域名
+        server_name mysite.com;  #你的域名
         ssl_certificate       /etc/x-ui/server.crt;  #证书位置
         ssl_certificate_key   /etc/x-ui/server.key; #私钥位置
         
@@ -182,7 +183,7 @@ http {
         
         location /af674cf5-800a-4a4a-e9b0-xxxxxxxx-xui {   #xui路径
             proxy_redirect off;
-            proxy_pass http://127.0.0.1:8888;              #xui监听端口
+            proxy_pass http://127.0.0.1:9999;              #xui监听端口
             proxy_http_version 1.1;
             proxy_set_header Host $host;
         }
@@ -201,3 +202,94 @@ http {
 ```
 
 终端输入 `systemctl reload nginx` 重新启动 nginx. 通过 域名+xui路径重新访问管理界面 e.g. xxx.lol/af674cf5-800a-4a4a-e9b0-xxxxxxxx-xui
+
+## nginx.conf 默认配置如下
+
+```conf
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+
+events {
+	worker_connections 768;
+	# multi_accept on;
+}
+
+http {
+
+	##
+	# Basic Settings
+	##
+
+	sendfile on;
+	tcp_nopush on;
+	tcp_nodelay on;
+	keepalive_timeout 65;
+	types_hash_max_size 2048;
+	# server_tokens off;
+
+	# server_names_hash_bucket_size 64;
+	# server_name_in_redirect off;
+
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+
+	##
+	# SSL Settings
+	##
+
+	ssl_protocols TLSv1 TLSv1.1 TLSv1.2; # Dropping SSLv3, ref: POODLE
+	ssl_prefer_server_ciphers on;
+
+	##
+	# Logging Settings
+	##
+
+	access_log /var/log/nginx/access.log;
+	error_log /var/log/nginx/error.log;
+
+	##
+	# Gzip Settings
+	##
+
+	gzip on;
+
+	# gzip_vary on;
+	# gzip_proxied any;
+	# gzip_comp_level 6;
+	# gzip_buffers 16 8k;
+	# gzip_http_version 1.1;
+	# gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+	##
+	# Virtual Host Configs
+	##
+
+	include /etc/nginx/conf.d/*.conf;
+	include /etc/nginx/sites-enabled/*;
+}
+
+
+#mail {
+#	# See sample authentication script at:
+#	# http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript
+# 
+#	# auth_http localhost/auth.php;
+#	# pop3_capabilities "TOP" "USER";
+#	# imap_capabilities "IMAP4rev1" "UIDPLUS";
+# 
+#	server {
+#		listen     localhost:110;
+#		protocol   pop3;
+#		proxy      on;
+#	}
+# 
+#	server {
+#		listen     localhost:143;
+#		protocol   imap;
+#		proxy      on;
+#	}
+#}
+
+```
