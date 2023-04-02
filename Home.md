@@ -205,6 +205,13 @@ http {
 
 终端输入 `systemctl reload nginx` 重新启动 nginx. 通过 域名+xui路径重新访问管理界面 e.g. xxx.lol/af674cf5-800a-4a4a-e9b0-xxxxxxxx-xui
 
+最后通过上面的链接重新登陆 x-ui, 复制链接或者直接扫描二维码配置客户端。修改的点如下：
+
+1. 地址改为域名
+2. 端口改为 443
+3. 加密方式改为 zero
+4. 传输层安全改为 tls
+
 ## nginx.conf 默认配置如下
 
 ```conf
